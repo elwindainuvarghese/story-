@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Story Worth Telling</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Fixed Elements -->
+    <canvas id="three-canvas"></canvas>
+    <audio id="bg-music" src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_24dae147d9.mp3" loop preload="auto"></audio>
+    <button id="music-toggle" class="music-btn">🎵 Play Magic</button>
+
+    <div id="smooth-wrapper">
+      <div id="smooth-content">
+        <!-- Cover -->
+        <section id="chapter-cover" class="chapter cover-page">
+          <div class="bg-layer" style="background-image: url('/cover_bg_1778217573257.png');"></div>
+          <div class="overlay"></div>
+          <div class="content">
+            <h1 class="title">A Story Worth Telling</h1>
+            <p class="subtitle">Once upon a time — not so long ago...</p>
+            <div class="scroll-indicator">
+              <span class="feather">🪶</span>
+              <span>Scroll to Begin</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Chapter 1 -->
+        <section id="chapter-1" class="chapter">
+          <div class="bg-layer parallax-bg" style="background-image: url('/two_kingdoms_1778217628839.png');"></div>
+          <div class="content glass-panel">
+            <h2>Chapter I <br><span>Two Kingdoms</span></h2>
+            <p>He had a heart too big for one kingdom.</p>
+            <p>She had walls too beautiful to look like walls.</p>
+          </div>
+        </section>
+
+        <!-- Chapter 2 -->
+        <section id="chapter-2" class="chapter">
+          <div class="content">
+            <h2>Chapter II <br><span>The Incident</span></h2>
+            <div class="comic-scene">
+               <img src="/sitting_horse_1778217586497.png" alt="Horse sitting" class="horse-img">
+               <div class="speech-bubbles">
+                 <div class="bubble prince-bubble">"He's just... resting."</div>
+                 <div class="bubble princess-bubble">"Mmhm."</div>
+               </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Chapter 3 -->
+        <section id="chapter-3" class="chapter">
+           <div class="bg-layer parallax-bg" style="background-image: url('/mango_parrot_1778217647166.png');"></div>
+           <div class="content glass-panel">
+            <h2>Chapter III <br><span>The Visits</span></h2>
+            <p>He always showed up before she had to ask.</p>
+            <p>She pretended not to notice.</p>
+            <p>She noticed everything.</p>
+            <div class="parrot-bubble">🦜 "He's here again!"</div>
+          </div>
+        </section>
+
+        <!-- Chapter 4 -->
+        <section id="chapter-4" class="chapter dark-chapter">
+           <div class="bg-layer parallax-bg" style="background-image: url('/rainy_window_1778217664080.png');"></div>
+           <div class="overlay dark-overlay"></div>
+           <div class="content">
+            <h2>Chapter IV <br><span>The Serious Part</span></h2>
+            <div class="candle"></div>
+            <p class="fade-text">She told him things she had never told anyone.</p>
+            <p class="fade-text">He didn't try to fix it.</p>
+            <p class="fade-text">He just stayed.</p>
+          </div>
+        </section>
+
+        <!-- Chapter 5 -->
+        <section id="chapter-5" class="chapter dark-chapter">
+          <div class="bg-layer parallax-bg" style="background-image: url('/starry_rooftop_1778217692889.png');"></div>
+          <div class="overlay dark-overlay"></div>
+          <div class="content">
+             <h2>Chapter V <br><span>The Question</span></h2>
+             <div class="question-dialogue">
+               <div class="bubble handwritten prince-bubble">"Will you—"</div>
+               <div class="bubble handwritten princess-bubble">"Yes."</div>
+               <div class="bubble handwritten prince-bubble">"I haven't finished."</div>
+               <div class="bubble handwritten princess-bubble">"I know."</div>
+             </div>
+             <div class="star-names">Elwin & Cianna 💛</div>
+          </div>
+        </section>
+
+        <!-- Chapter 6 -->
+        <section id="chapter-6" class="chapter">
+          <div class="bg-layer parallax-bg" style="background-image: url('/prince_princess_1778217601734.png');"></div>
+          <div class="content glass-panel">
+            <h2>Chapter VI <br><span>And So They Travelled</span></h2>
+            <p>Every road they had dreamed of separately — they found together.</p>
+          </div>
+        </section>
+
+        <!-- Final Page -->
+        <section id="chapter-final" class="chapter dark-chapter final-page">
+          <div class="bg-layer" style="background-image: url('/retired_horse_1778217710220.png'); opacity: 0.15;"></div>
+          <div class="content">
+            <p class="final-line line-1">This is not The End.</p>
+            <p class="final-line line-2">This is The Beginning.</p>
+            <p class="final-line line-3">And the best stories — the ones worth telling — are always the ones that are real. 🌙</p>
+            <div class="glowing-names">Elwin & Cianna</div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

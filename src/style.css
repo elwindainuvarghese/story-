@@ -1,0 +1,315 @@
+:root {
+  --gold: #d4af37;
+  --gold-light: #f9e596;
+  --royal-purple: #4a0e4e;
+  --rose-pink: #f4c2c2;
+  --midnight-blue: #0b0b2a;
+  --cream: #fffdd0;
+  
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Lora', serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--cream);
+  color: var(--midnight-blue);
+  overflow-x: hidden;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+/* Three.js Background Canvas */
+#three-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Music Button */
+.music-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(255, 253, 208, 0.8);
+  border: 1px solid var(--gold);
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-family: var(--font-heading);
+  color: var(--royal-purple);
+  cursor: pointer;
+  z-index: 100;
+  backdrop-filter: blur(5px);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.music-btn:hover {
+  background: var(--gold);
+  color: white;
+}
+
+/* Layout */
+.chapter {
+  position: relative;
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5vh 5vw;
+  overflow: hidden;
+}
+
+.bg-layer {
+  position: absolute;
+  top: -10%;
+  left: -10%;
+  width: 120%;
+  height: 120%;
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+  opacity: 0.6;
+}
+
+.overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(to bottom, rgba(255,253,208,0.2), rgba(255,253,208,0.8));
+  z-index: 1;
+}
+
+.dark-overlay {
+  background: linear-gradient(to bottom, rgba(11,11,42,0.4), rgba(11,11,42,0.9));
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  text-align: center;
+}
+
+/* Glassmorphism Panels */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 3rem;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+}
+
+/* Typography Specifics */
+h2 {
+  font-size: 3rem;
+  margin-bottom: 2rem;
+  color: var(--royal-purple);
+}
+
+h2 span {
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--gold);
+}
+
+.dark-chapter {
+  color: var(--cream);
+}
+
+.dark-chapter h2 {
+  color: var(--gold-light);
+}
+
+.dark-chapter h2 span {
+  color: var(--rose-pink);
+}
+
+/* Cover Page */
+.cover-page .title {
+  font-size: 5rem;
+  color: var(--royal-purple);
+  text-shadow: 2px 2px 10px rgba(255,255,255,0.8);
+  margin-bottom: 1rem;
+}
+
+.cover-page .subtitle {
+  font-size: 1.5rem;
+  font-style: italic;
+  color: var(--midnight-blue);
+}
+
+.scroll-indicator {
+  margin-top: 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--royal-purple);
+  font-style: italic;
+  animation: bounce 2s infinite;
+}
+
+.scroll-indicator .feather {
+  font-size: 2rem;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-20px); }
+  60% { transform: translateY(-10px); }
+}
+
+/* Comic Scene (Horse) */
+.comic-scene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.horse-img {
+  max-width: 400px;
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  border: 5px solid var(--cream);
+}
+
+.speech-bubbles {
+  display: flex;
+  gap: 2rem;
+}
+
+.bubble {
+  background: white;
+  color: var(--midnight-blue);
+  padding: 15px 25px;
+  border-radius: 30px;
+  font-weight: 600;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+.prince-bubble {
+  border: 2px solid var(--gold);
+}
+
+.princess-bubble {
+  border: 2px solid var(--rose-pink);
+}
+
+.parrot-bubble {
+  margin-top: 2rem;
+  display: inline-block;
+  background: #2a9d8f;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-style: italic;
+  transform: rotate(-5deg);
+}
+
+/* Dark Scenes */
+.candle {
+  width: 20px;
+  height: 40px;
+  background: #eee;
+  margin: 0 auto 2rem auto;
+  position: relative;
+  border-radius: 3px;
+}
+
+.candle::before {
+  content: '';
+  position: absolute;
+  top: -15px;
+  left: 5px;
+  width: 10px;
+  height: 15px;
+  background: var(--gold);
+  border-radius: 50% 50% 20% 20%;
+  box-shadow: 0 0 20px var(--gold), 0 0 40px var(--gold);
+  animation: flicker 0.5s infinite alternate;
+}
+
+@keyframes flicker {
+  0% { transform: scale(1); opacity: 0.9; box-shadow: 0 0 15px var(--gold); }
+  100% { transform: scale(1.1); opacity: 1; box-shadow: 0 0 25px var(--gold), 0 0 50px var(--gold); }
+}
+
+.fade-text {
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+
+/* Dialogue */
+.question-dialogue {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: center;
+  margin-bottom: 3rem;
+}
+
+.handwritten {
+  font-family: 'Nothing You Could Do', cursive; /* Optional, we fall back to Playfair */
+  font-family: var(--font-heading);
+  font-style: italic;
+  background: transparent;
+  box-shadow: none;
+  border: none;
+  color: var(--cream);
+  font-size: 1.5rem;
+}
+
+.star-names {
+  font-size: 3rem;
+  font-family: var(--font-heading);
+  color: var(--gold-light);
+  text-shadow: 0 0 20px var(--gold);
+  opacity: 0; /* Animated in via GSAP */
+}
+
+/* Final Page */
+.final-line {
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+  opacity: 0;
+}
+
+.glowing-names {
+  margin-top: 4rem;
+  font-size: 4rem;
+  font-family: var(--font-heading);
+  color: var(--gold-light);
+  text-shadow: 0 0 30px var(--gold), 0 0 60px var(--gold);
+  opacity: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .cover-page .title { font-size: 3.5rem; }
+  h2 { font-size: 2.2rem; }
+  .speech-bubbles { flex-direction: column; gap: 1rem; }
+  .glass-panel { padding: 1.5rem; }
+}
